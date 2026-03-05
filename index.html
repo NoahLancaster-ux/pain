@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAIN빵 - Roti dari Dua Dunia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #D4A574;
+            --secondary-color: #8B4513;
+            --accent-color: #F5E6D3;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --cream: #FFF8F0;
+            --brown: #A0522D;
+            --dark-brown: #654321;
+            --light-brown: #DEB887;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            padding: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .pain {
+            font-family: 'Arial', sans-serif;
+            letter-spacing: 1px;
+            color: var(--secondary-color);
+        }
+
+        .bbang {
+            font-family: 'Comic Sans MS', cursive;
+            color: var(--primary-color);
+            margin-left: 5px;
+        }
+
+        .logo::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            margin-top: 2px;
+            border-radius: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding-right: 50px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .hero-text .tagline {
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 165, 116, 0.4);
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .about-text {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .about-text h3 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .about-image {
+            flex: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Menu Section */
+        .menu {
+            background-color: var(--cream);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .menu-tab {
+            padding: 12px 25px;
+            background-color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .menu-tab:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .menu-tab.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .menu-content {
+            display: none;
+        }
+
+        .menu-content.active {
+            display: block;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover .menu-item-image img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .menu-item-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .menu-item-description {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        /* Mascot Section */
+        .mascot {
+            background-color: var(--white);
+        }
+
+        .mascot-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mascot-image {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .mascot-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .mascot-text {
+            flex: 1;
+        }
+
+        .mascot-text h3 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .mascot-text p {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .mascot-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .mascot-feature {
+            display: flex;
+            align-items: center;
+        }
+
+        .mascot-feature i {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-right: 15px;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--cream);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-item i {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-item h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .feature-item p {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 30px;
+            background-color: var(--text-dark);
+            color: var(--white);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .footer-column p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 15px;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+
+        /* Image Placeholder Styles */
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            border: 2px dashed #ccc;
+            color: #999;
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+            }
+
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 40px;
+                text-align: center;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-text {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+
+            .mascot-content {
+                flex-direction: column;
+            }
+
+            .mascot-image {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .hero-text .tagline {
+                font-size: 22px;
+            }
+
+            .menu-tabs {
+                flex-wrap: wrap;
+            }
+
+            .menu-tab {
+                margin: 5px;
+            }
+
+            .mascot-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 28px;
+            }
+
+            .hero-text .tagline {
+                font-size: 18px;
+            }
+
+            .hero-text p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+
+            .about-text h3, .mascot-text h3 {
+                font-size: 24px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <span class="pain">PAIN</span><span class="bbang">빵</span>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#mascot">Maskot</a></li>
+                    <li><a href="#features">Keunggulan</a></li>
+                </ul>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>PAIN빵</h1>
+                    <p class="tagline">Lembutnya Dua Dunia</p>
+                    <p>Roti dari Dua Dunia yang menggabungkan kelembutan roti Prancis dengan cita rasa Korea yang autentik. Nikmati pengalaman kuliner yang tak terlupakan dengan setiap gigitan.</p>
+                    <a href="#menu" class="btn">Lihat Menu</a>
+                </div>
+                <div class="hero-image floating">
+                    <!-- GANTI GAMBAR HERO DI SINI -->
+                    <!-- Tempatkan gambar Anda di folder images/ dengan nama hero.jpg -->
+                    <img src="images/hero.jpg" alt="PAIN빵 Hero" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-placeholder" style="display:none;">
+                        <div>
+                            <i class="fas fa-image" style="font-size: 48px; margin-bottom: 10px;"></i>
+                            <p>Gambar Hero<br><small>Letakkan gambar Anda di: images/hero.jpg</small><br><small>Ukuran: 600x400px</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang PAIN빵</h2>
+                <p>Street food modern dengan kualitas premium yang menggabungkan budaya Prancis dan Korea</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Roti dari Dua Dunia</h3>
+                    <p>PAIN빵 lahir dari ide menggabungkan kelembutan roti Prancis (Pain) dengan popularitas roti Korea (빵). Didirikan pada tahun 2026, kami hadir sebagai inovasi street food modern dengan kualitas premium yang dapat dinikmati semua kalangan.</p>
+                    <p>Target pasar kami adalah anak muda usia 15-40 tahun, mulai dari pelajar, mahasiswa, pekerja, hingga keluarga muda yang mencari pengalaman kuliner unik dengan harga terjangkau.</p>
+                    <p>Dengan konsep "Soft Outside. Bold Inside.", kami berkomitmen untuk memberikan roti super lembut dengan isian yang melimpah dan cita rasa yang memukau.</p>
+                </div>
+                <div class="about-image">
+                    <!-- GANTI GAMBAR ABOUT DI SINI -->
+                    <img src="images/about.jpg" alt="Tentang PAIN빵" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-placeholder" style="display:none;">
+                        <div>
+                            <i class="fas fa-image" style="font-size: 48px; margin-bottom: 10px;"></i>
+                            <p>Gambar Tentang<br><small>Letakkan gambar Anda di: images/about.jpg</small><br><small>Ukuran: 500x400px</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu section" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Menu Kami</h2>
+                <p>Nikmati 31 varian rasa yang menggugah selera</p>
+            </div>
+            <div class="menu-tabs">
+                <div class="menu-tab active" data-tab="savory">Regular Savory</div>
+                <div class="menu-tab" data-tab="sweet">Regular Sweet</div>
+                <div class="menu-tab" data-tab="premium">Premium Series</div>
+            </div>
+            
+            <!-- Regular Savory Menu -->
+            <div class="menu-content active" id="savory">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR MENU 1 -->
+                            <img src="images/menu/seoul-bulgogi.jpg" alt="Seoul Bulgogi Melt" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Seoul Bulgogi Melt<br><small>images/menu/seoul-bulgogi.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Seoul Bulgogi Melt</h3>
+                            <p class="menu-item-price">₩8,000</p>
+                            <p class="menu-item-description">Daging sapi bulgogi khas Korea dengan keju leleh yang nikmat</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR MENU 2 -->
+                            <img src="images/menu/gochujang-chicken.jpg" alt="Gochujang Chicken" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Gochujang Chicken<br><small>images/menu/gochujang-chicken.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Gochujang Chicken</h3>
+                            <p class="menu-item-price">₩8,500</p>
+                            <p class="menu-item-description">Ayam pedas dengan saus gochujang khas Korea</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR MENU 3 -->
+                            <img src="images/menu/spicy-tuna.jpg" alt="Spicy Tuna Cream" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Spicy Tuna Cream<br><small>images/menu/spicy-tuna.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Spicy Tuna Cream</h3>
+                            <p class="menu-item-price">₩8,500</p>
+                            <p class="menu-item-description">Ikan tuna pedas dengan krim yang lembut</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR MENU 4 -->
+                            <img src="images/menu/garlic-beef.jpg" alt="Garlic Butter Beef" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Garlic Butter Beef<br><small>images/menu/garlic-beef.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Garlic Butter Beef</h3>
+                            <p class="menu-item-price">₩9,000</p>
+                            <p class="menu-item-description">Daging sapi dengan bawang putih dan butter yang harum</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR MENU 5 -->
+                            <img src="images/menu/egg-truffle.jpg" alt="Egg & Truffle Mayo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Egg & Truffle Mayo<br><small>images/menu/egg-truffle.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Egg & Truffle Mayo</h3>
+                            <p class="menu-item-price">₩9,000</p>
+                            <p class="menu-item-description">Telur dengan mayones truffle yang mewah</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR MENU 6 -->
+                            <img src="images/menu/smoke-chicken.jpg" alt="Smoke Chicken Honey" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Smoke Chicken Honey<br><small>images/menu/smoke-chicken.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Smoke Chicken Honey</h3>
+                            <p class="menu-item-price">₩8,500</p>
+                            <p class="menu-item-description">Ayam asap dengan madu yang manis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Regular Sweet Menu -->
+            <div class="menu-content" id="sweet">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR SWEET 1 -->
+                            <img src="images/menu/choco-lava.jpg" alt="Choco Lava" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Choco Lava<br><small>images/menu/choco-lava.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Choco Lava</h3>
+                            <p class="menu-item-price">₩7,500</p>
+                            <p class="menu-item-description">Cokelat meleleh di dalam roti yang lembut</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR SWEET 2 -->
+                            <img src="images/menu/nutella-crunch.jpg" alt="Nutella Crunch" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Nutella Crunch<br><small>images/menu/nutella-crunch.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Nutella Crunch</h3>
+                            <p class="menu-item-price">₩8,000</p>
+                            <p class="menu-item-description">Nutella dengan krispi yang renyah</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR SWEET 3 -->
+                            <img src="images/menu/strawberry-cream.jpg" alt="Strawberry Cream" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Strawberry Cream<br><small>images/menu/strawberry-cream.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Strawberry Cream</h3>
+                            <p class="menu-item-price">₩7,500</p>
+                            <p class="menu-item-description">Stroberi segar dengan krim lembut</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR SWEET 4 -->
+                            <img src="images/menu/blueberry-cheese.jpg" alt="Blueberry Cheese" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Blueberry Cheese<br><small>images/menu/blueberry-cheese.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Blueberry Cheese</h3>
+                            <p class="menu-item-price">₩8,000</p>
+                            <p class="menu-item-description">Blueberry dengan keju yang gurih</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR SWEET 5 -->
+                            <img src="images/menu/matcha-white.jpg" alt="Matcha White Choco" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Matcha White Choco<br><small>images/menu/matcha-white.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Matcha White Choco</h3>
+                            <p class="menu-item-price">₩8,500</p>
+                            <p class="menu-item-description">Matcha Jepang dengan cokelat putih</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR SWEET 6 -->
+                            <img src="images/menu/lychee-berry.jpg" alt="Lychee Berry Signature" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Lychee Berry Signature<br><small>images/menu/lychee-berry.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Lychee Berry Signature <span class="badge">⭐</span></h3>
+                            <p class="menu-item-price">₩9,500</p>
+                            <p class="menu-item-description">Leci dan beri segar yang menjadi signature kami</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Premium Menu -->
+            <div class="menu-content" id="premium">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR PREMIUM 1 -->
+                            <img src="images/menu/truffle-bulgogi.jpg" alt="Truffle Bulgogi Supreme" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Truffle Bulgogi Supreme<br><small>images/menu/truffle-bulgogi.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Truffle Bulgogi Supreme</h3>
+                            <p class="menu-item-price">₩15,000</p>
+                            <p class="menu-item-description">Beef premium + truffle mayo + onion caramel + mozzarella</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR PREMIUM 2 -->
+                            <img src="images/menu/black-angus.jpg" alt="Black Angus Pepper Melt" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Black Angus Pepper Melt<br><small>images/menu/black-angus.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Black Angus Pepper Melt</h3>
+                            <p class="menu-item-price">₩16,500</p>
+                            <p class="menu-item-description">Black angus slice + creamy black pepper + garlic butter</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR PREMIUM 3 -->
+                            <img src="images/menu/salmon-cream.jpg" alt="Salmon Cream Fromage" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Salmon Cream Fromage<br><small>images/menu/salmon-cream.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Salmon Cream Fromage</h3>
+                            <p class="menu-item-price">₩15,500</p>
+                            <p class="menu-item-description">Smoked salmon + cream cheese + lemon zest</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR PREMIUM 4 -->
+                            <img src="images/menu/pistachio-royale.jpg" alt="Pistachio Royale" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Pistachio Royale<br><small>images/menu/pistachio-royale.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Pistachio Royale <span class="badge">⭐</span></h3>
+                            <p class="menu-item-price">₩16,500</p>
+                            <p class="menu-item-description">Pistachio paste asli + white chocolate + crushed pistachio</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR PREMIUM 5 -->
+                            <img src="images/menu/belgian-choco.jpg" alt="Belgian Dark Chocolate Deluxe" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Belgian Dark Chocolate<br><small>images/menu/belgian-choco.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Belgian Dark Chocolate Deluxe</h3>
+                            <p class="menu-item-price">₩15,000</p>
+                            <p class="menu-item-description">70% Belgian chocolate + ganache melt</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <!-- GANTI GAMBAR PREMIUM 6 -->
+                            <img src="images/menu/matcha-kyoto.jpg" alt="Matcha Kyoto Gold" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="image-placeholder" style="display:none;">
+                                <div>
+                                    <i class="fas fa-utensils" style="font-size: 32px; margin-bottom: 5px;"></i>
+                                    <p>Matcha Kyoto Gold<br><small>images/menu/matcha-kyoto.jpg</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-title">Matcha Kyoto Gold</h3>
+                            <p class="menu-item-price">₩14,500</p>
+                            <p class="menu-item-description">Matcha premium + white choco + gold almond flakes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mascot Section -->
+    <section class="mascot section" id="mascot">
+        <div class="container">
+            <div class="section-title">
+                <h2>Maskot Kami</h2>
+                <p>Kenalan dengan Bbangie, maskot lucu dari PAIN빵</p>
+            </div>
+            <div class="mascot-content">
+                <div class="mascot-image">
+                    <!-- GANTI GAMBAR MASCOT DI SINI -->
+                    <img src="images/mascot.jpg" alt="Bbangie Mascot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-placeholder" style="display:none;">
+                        <div>
+                            <i class="fas fa-paw" style="font-size: 48px; margin-bottom: 10px;"></i>
+                            <p>Gambar Maskot Bbangie<br><small>Letakkan gambar Anda di: images/mascot.jpg</small><br><small>Ukuran: 500x500px</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mascot-text">
+                    <h3>Bbangie</h3>
+                    <p>Bbangie adalah kelinci fluffy berwarna cream yang menjadi maskot resmi PAIN빵. Dengan baret merah khas Prancis dan scarf kecil bergaya Seoul, Bbangie selalu siap menemani Anda menikmati roti lembut dari dua dunia.</p>
+                    <p>Karakter Bbangie dirancang untuk mencerminkan identitas brand yang menggabungkan kelembutan Prancis dan keceriaan Korea dalam satu kesatuan yang harmonis.</p>
+                    <div class="mascot-features">
+                        <div class="mascot-feature">
+                            <i class="fas fa-sticker-mule"></i>
+                            <span>Stiker Koleksi</span>
+                        </div>
+                        <div class="mascot-feature">
+                            <i class="fas fa-key"></i>
+                            <span>Gantungan Kunci</span>
+                        </div>
+                        <div class="mascot-feature">
+                            <i class="fas fa-doll"></i>
+                            <span>Boneka Merchandise</span>
+                        </div>
+                        <div class="mascot-feature">
+                            <i class="fas fa-gift"></i>
+                            <span>Hadiah Eksklusif</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Keunggulan Kami</h2>
+                <p>Apa yang membuat PAIN빵 begitu istimewa</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-bread-slice"></i>
+                    <h3>Roti Super Lembut</h3>
+                    <p>Tekstur roti yang lebih lembut dari roti kebab/shawarma, fluffy tapi kuat menahan isian</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-fill"></i>
+                    <h3>Isi Full Sampai Ujung</h3>
+                    <p>Setiap gigitan penuh dengan isian yang melimpah, tidak ada ruang kosong</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Manis & Asin</h3>
+                    <p>Nikmati varian rasa manis dan asin dalam satu brand yang sama</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-tag"></i>
+                    <h3>Premium dengan Harga Terjangkau</h3>
+                    <p>Rasakan kualitas premium dengan harga yang tetap bersahabat di kantong</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-globe-asia"></i>
+                    <h3>Brand Korea-Prancis Unik</h3>
+                    <p>Kombinasi budaya Korea dan Prancis pertama dalam kategori street bun</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-virus"></i>
+                    <h3>Viral Test</h3>
+                    <p>Roti yang bisa dipencet balik dan tetap fluffy, uji kelembutan yang viral</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tentang PAIN빵</h3>
+                    <p>Roti dari Dua Dunia yang menggabungkan kelembutan roti Prancis dengan cita rasa Korea yang autentik.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Menu Cepat</h3>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#mascot">Maskot</a></li>
+                        <li><a href="#features">Keunggulan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li><a href="#">Regular Savory</a></li>
+                        <li><a href="#">Regular Sweet</a></li>
+                        <li><a href="#">Premium Series</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Seoul, Korea Selatan</p>
+                    <p><i class="fas fa-phone"></i> +82 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@painbbang.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PAIN빵. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Menu Tabs
+        const menuTabs = document.querySelectorAll('.menu-tab');
+        const menuContents = document.querySelectorAll('.menu-content');
+        
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs and contents
+                menuTabs.forEach(t => t.classList.remove('active'));
+                menuContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                this.classList.add('active');
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '10px 0';
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '15px 0';
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Animation on Scroll
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.feature-item, .menu-item');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        // Set initial state for animation
+        document.querySelectorAll('.feature-item, .menu-item').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+
+        // Run animation on scroll
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+
+        // Instructions for users
+        console.log('%c=== PETUNJUK PENGGANTIAN GAMBAR ===', 'color: #D4A574; font-size: 16px; font-weight: bold;');
+        console.log('%c1. Buat folder "images" di lokasi yang sama dengan file HTML ini', 'color: #333;');
+        console.log('%c2. Buat subfolder "menu" di dalam folder "images"', 'color: #333;');
+        console.log('%c3. Letakkan gambar Anda sesuai nama file yang ditampilkan di placeholder', 'color: #333;');
+        console.log('%c4. Refresh halaman untuk melihat perubahan', 'color: #333;');
+        console.log('%c5. Pastikan format gambar: JPG, PNG, atau WebP', 'color: #333;');
+    </script>
+</body>
+</html>
